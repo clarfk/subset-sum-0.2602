@@ -2,14 +2,17 @@
 1. The tree part is written out as a Witness (Esser's format), saved, reloaded, and evaluated by Esser's own
    (non-compiled) evaluator: feasibility of every rule including memory <= mu, list sizes L_i, label bits, deficits.
 2. The time is recomputed from that evaluation with our numpy filter cost (kit/recost_filters.channel_info), not JAX.
-usage: python3 scripts/verify_point.py MU points/point_muMU.npy witnesses/witness_muMU.json"""
+usage: python3 scripts/verify_point.py MU points/point_muMU.npy
+(The tree is written to a temporary file; no file in the repository is changed.)"""
 import sys, json, numpy as np
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from recost_filters import channel_info
 from kmodel import KCompiled
 from jointtrees import Witness
 from jointtrees.optimizer import SearchSpace
-MU, F, OUT = float(sys.argv[1]), sys.argv[2], sys.argv[3]
+import tempfile
+MU, F = float(sys.argv[1]), sys.argv[2]
+OUT = os.path.join(tempfile.mkdtemp(), 'witness_check.json')
 d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'base', 'subsetsum_digits-3to3_d6_parts2.json')))
 w6 = Witness.from_dict(d['witness'])
 S = SearchSpace(w6.problem, w6.tree, MU); m = KCompiled(S, 3)
@@ -36,4 +39,4 @@ for i in range(dd + 1):
     terms = [L + a - bx, L + a - by, 2 * L - ell + a - bx - by] + ([ev.L[i]] if i < dd else [])
     t = max(terms) + ev.Delta[i]; total = max(total, t)
     print(f'join {i}: time {t:.9f}  floor slack {min(L - bx, L - by):+.1e}')
-print(f'TIME (independent) {total + ev.runs:.10f}   compiled model said', end=' ')
+print(f'TIME (independent) {total + ev.runs:.10f}')
