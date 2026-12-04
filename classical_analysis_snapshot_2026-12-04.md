@@ -32,6 +32,12 @@ Both results point the same way: a classical gain below 0.2602 has to come from 
 
 An OpenAI result (if the claims hold) sets the matrix-multiplication exponent exactly at \(\omega = 9/4 = 2.25\). This matches the value already used in the bridge-test calculation above; with it the hybrid pair-search time is 0.260345, just above the baseline. The same work establishes a superlinear volume bound on certain tensor networks for list distinctness; translating that bound to ordinary Boolean circuits yields the first known superlinear lower bound \(\Omega(n (\log n)^\sigma)\) for element distinctness (a problem in P). The circuit-complexity consequence is independent of the matrix-multiplication goal and does not affect the subset-sum list sizes or join costs.
 
+## Symmetric trees are forced (classical)
+
+At every merge the combined size is the sum of the two child sizes (in exponent units) minus the constraint, and the cost is set by the larger child. For a fixed sum the larger of two numbers is minimized exactly when they are equal, so balanced children win node by node. Filtering discards a fraction that depends only on the weight pattern of the pieces, not on how the sizes are divided, so it scales both sides equally and leaves the fixed-sum argument unchanged. The same shape of argument applies to the number of representations: equal-weight splits maximize the count. Thus the classical symmetric tree is forced.
+
+The only residual caveat is whether a globally lopsided tree could still gain through interactions across levels. That can be checked by forcing the optimizer to try unequal sizes; the local arguments make a gain unlikely. (Quantum search removes the “cost = larger child” premise, which is why the quantum code can be asymmetric.)
+
 ## Leads not yet tested
 
 **Quantum-to-classical transfer (Dec 4, 2026).**
