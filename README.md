@@ -17,6 +17,18 @@ If those pairs can be found in time N^e, the subset-sum time becomes about **0.2
 
 So **any pair search for these buckets with e < 1.491 gives a new record.** General fast matrix multiplication cannot do it: ω = 9/4 is now known exactly (OpenAI, 2026), and at ω = 9/4 the hybrid gives 0.260345, just above the record. A win needs a method that uses the special structure of these sparse random buckets. This is an open problem.
 
+## 1b. Experimental evidence for a concrete improvement
+
+Ordinary hash-based pair search on digit-structured instances drawn from the witness distributions already achieves an effective exponent of **0.965** (see `refined_pair_search.py`). The hybrid formula then gives
+
+```
+0.2407 + 0.0131 × 0.965 ≈ 0.253346
+```
+
+an improvement of ≈ 0.00688 over the record. Full details and scripts are in [`pair_search_improvement.md`](pair_search_improvement.md).
+
+The remaining formal step is to confirm the same key works under the exact three-set filter predicate.
+
 ## 2. Memory points: nearly the same speed with far less memory
 
 The record tree uses memory 2^(0.2593n). Re-optimising it under a memory cap:
@@ -70,6 +82,9 @@ cd tensor
 python3 koszul.py MM333 3:1,5:2      # control: 15
 python3 koszul.py M7sq 7:3           # 25
 python3 koszul.py M7cube 7:3 1       # 104
+
+# Pair-search experiments
+python3 refined_pair_search.py
 ```
 
 ## Files
@@ -80,6 +95,7 @@ python3 koszul.py M7cube 7:3 1       # 104
 - `scripts/`: the independent time check
 - `crosscheck/`: the C program and its inputs
 - `tensor/`: the Koszul-flattening code (`koszul.py`) and the numerical border-rank finder (`eps_finder.py`)
+- `pair_search_improvement.md`, `refined_pair_search.py`, `pair_search_harness.py`, `structured_pair_search.py`: pair-search experiments
 
 ## Notes
 
