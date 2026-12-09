@@ -26,3 +26,13 @@ Only data structures that exploit structure the label framework **cannot encode*
 ## Notes
 
 The numerical values of the floor slack are obtained by re-costing the published witnesses with the existing time formula; they match the independent C checker to the reported precision. The qualitative conclusion (the floor is binding at the deepest joins) is robust.
+
+## Dec 8, 2026 — classical closed doors (summary)
+
+Full writeups live in [clarfk/Version-4](https://github.com/clarfk/Version-4) (`NEGATIVE_RESULTS.md` ideas 15–17, `classical_open_problem.md`). Short versions:
+
+- **Non-additive search states:** five concrete families ruled out; all tie at classical wall T*=0.2602282365. Structural trichotomy (disguised homomorphism / re-pay enumeration / covering F).
+- **Form-indexed keys:** residue-fingerprint secretly additive; role-partition genuinely non-sum but cannot certify Σ a_i x_i = t without re-reading both halves. Pincer / minimal-sufficiency barrier on random density-1. Ruled out at the same wall.
+- **Surviving open problem:** a search key that is *both* non-homomorphic *and* arithmetically faithful with a cheap local check — none known.
+
+These are verified negative results inside the representation + meet-in-the-middle framework, not a claim of absolute impossibility.

@@ -1,4 +1,7 @@
-# Changes in this correction
+# Changes
+
+## 2026-12-08
+- Logged Dec-8 classical closed doors (non-additive, form-indexed pincer) in `NEGATIVE_RESULTS.md`; pointer to Version-4 for full writeups. in this correction
 
 A short list of what was changed in `paper.md`, `paper.pdf` and `README.md`, and why. Source: Clark's 2 December 2026, 8:34 PM (America/New_York) release (`release2.zip`), whose paper and README match the public GitHub text. The zip already uses the folder layout the README describes; the GitHub `main` listing at the time of the check was flat.
 
